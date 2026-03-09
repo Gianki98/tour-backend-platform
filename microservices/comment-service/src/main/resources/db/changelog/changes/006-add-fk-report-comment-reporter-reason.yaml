@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-add-fk-report-comment-reporter-reason
+      author: Luigi Neri
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: reports
+            baseColumnNames: comment_id
+            referencedTableName: comments
+            referencedColumnNames: id
+            constraintName: fk_reports_comment
+        - addForeignKeyConstraint:
+            baseTableName: reports
+            baseColumnNames: reporter
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_reports_user
+        - addForeignKeyConstraint:
+            baseTableName: reports
+            baseColumnNames: reason_id
+            referencedTableName: reasons
+            referencedColumnNames: id
+            constraintName: fk_reports_reason

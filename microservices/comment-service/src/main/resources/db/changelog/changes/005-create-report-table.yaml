@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-report-table
+      author: Adelchi Valenti
+      changes:
+        - createTable:
+            tableName: reports
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: comment_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reporter
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reason_id
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: CHAR(1)
+                  defaultValue: 'O'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: DATETIME
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: DATETIME
+                  constraints:
+                    nullable: true
+              - column:
+                  name: updated_by
+                  type: INT
+                  constraints:
+                    nullable: true
+
+
+

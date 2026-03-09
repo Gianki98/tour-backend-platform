@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-reason-table
+      author: Catone
+      changes:
+        - createTable:
+            tableName: reasons
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: reason
+                  type: VARCHAR(80)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: UK_reasons_reason
+              - column:
+                  name: severity
+                  type: INT
+                  constraints:
+                    nullable: false

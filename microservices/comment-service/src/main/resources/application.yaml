@@ -1,0 +1,76 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: comment-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3309/ms_comment?ssl-mode=REQUIRED
+    username: root
+    password: Password123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  liquibase:
+    change-log: classpath:/db/changelog/changelog-master.yaml
+    enabled: true
+
+  rabbitmq:
+    host: localhost        # Indirizzo del server RabbitMQ
+    port: 5672             # Porta standard per le connessioni AMQP
+    username: guest        # Username (default: guest)
+    password: guest        # Password (default: guest)
+    listener:
+      simple:
+        retry:
+          enabled: true    # Riprova in caso di errore nel Consumer
+          initial-interval: 3s
+          max-attempts: 3
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    java:
+      enabled: true
+    os:
+      enabled: true
+    env:
+      enabled: true
+    defaults:
+      enabled: true
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:}] [%X{traceId:-},%X{spanId:-}]"
+  level:
+    org:
+      springframework:
+        boot: info
+        jdbc:
+          core: trace
+
+# CUSTOM PROPERTIES
+app:
+  banTheshold: 100
+  defaultBanInDays: 30
+  permabanInCentury: 1
+
+

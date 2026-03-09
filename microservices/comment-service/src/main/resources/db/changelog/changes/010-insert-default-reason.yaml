@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-insert-default-reason
+      author: Admin
+      changes:
+        - insert:
+            tableName: reasons
+            columns:
+              - column: { name: reason, value: "NO BAN" }
+              - column: { name: severity, valueNumeric: 0 }
+        - insert:
+            tableName: reasons
+            columns:
+              - column: { name: reason, value: "PERMABAN" }
+              - column: { name: severity, valueNumeric: 36500 }

@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-alter-table-report
+      author: Paolo Rossi
+      changes:
+        - modifyDataType:
+            tableName: reports
+            columnName: status
+            newDataType: VARCHAR(1)
+        - addNotNullConstraint:
+            tableName: reports
+            columnName: status
+            columnDataType: VARCHAR(1)
+            defaultNullValue: 'O'

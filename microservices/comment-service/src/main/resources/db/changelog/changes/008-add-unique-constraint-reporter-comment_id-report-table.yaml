@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-add-unique-constraint-reporter-comment_id-report-table
+      author: Paolo Rossi
+      changes:
+        - addUniqueConstraint:
+            tableName: reports
+            columnNames: reporter, comment_id
+            constraintName: uk_reporter_comment

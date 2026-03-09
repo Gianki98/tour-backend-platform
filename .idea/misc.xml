@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/tour/pom.xml" />
+        <option value="$PROJECT_DIR$/tour-ai/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/discovery/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/country-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/auth-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/agency-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/tour-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/comment-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/booking-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservices/payment-service/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

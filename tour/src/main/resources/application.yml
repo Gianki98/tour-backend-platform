@@ -1,0 +1,87 @@
+server:
+  port: 8081
+  compression:
+    enabled: true
+    mime-types: text/html,application/json
+    min-response-size: 3KB
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: tour-odissey
+
+  datasource:
+    url: jdbc:mysql://localhost:3309/odissey_travel?ssl-mode=REQUIRED
+    username: odissey
+    password: Password123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      dialect: org.hibernate.dialect.MySQLDialect
+      hibernate:
+        format_sql: true
+    show-sql: true
+    open-in-view: false
+    # da settare a true se sql.init.mode: always
+    defer-datasource-initialization: true
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: DEFAULT
+  sql:
+    init:
+      mode: NEVER # esegue le istruzioni presenti in resources/data.sql ad ogni avvio di applicazione
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: a.valenti@cgmconsulting.it
+    password: fngsvkfuuqvcmhhl
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            required: true
+
+
+# LOGGING
+logging:
+  level:
+    org:
+      springframework:
+        boot: info
+        security: info
+      hibernate:
+        orm:
+          connections:
+            pooling: off
+          jdbc:
+            bind: trace
+
+spring-doc:
+  swagger-ui:
+    enabled: true
+    # http://localhost:8081/api/swagger-ui/index.html
+    path: /swagger-ui/index.html
+    tags-sorter: alpha
+    display-request-duration: true
+
+# CUSTOM PROPERTIES
+jwt:
+  secret: WDs3Ze4284w2B4fyM50gS5c6bm6pkBc8n37j3d7w39u924b2v6452m4gkc4n6s3Y
+  expireInMinutes: 240
+passwordExpireInDays: 90
+
+tour:
+  image:
+    size: 51200   # 50kb
+    width: 600    # in pixel
+    height: 300   # in pixel
+    mimeTypes: image/jpg,image/jpeg,image/png
+    extensions: jpg,jpeg,png
+    path: /Users/Public/tour/images/
